@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Kiyim Do‘koni — Mini App</title>
+  <!-- Telegram Web App Official SDK -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="header-left">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+        </div>
+        <div class="header-info">
+          <span class="greeting-text">Salom, <strong id="user-name">Mehmon</strong>!</span>
+          <span class="store-subtitle">Nordic Wear • Kiyim-kechak</span>
+        </div>
+      </div>
+
+      <button id="cart-open-btn" class="cart-trigger-btn" type="button" aria-label="Savatni ochish">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="9" cy="21" r="1"></circle>
+          <circle cx="20" cy="21" r="1"></circle>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+        </svg>
+        <span id="cart-badge" class="cart-badge hidden">0</span>
+      </button>
+    </header>
+
+    <!-- Category Filter Bar -->
+    <nav class="categories-nav" aria-label="Kategoriyalar">
+      <div class="categories-scroll" id="categories-container">
+        <button class="category-chip active" data-category="Barchasi" type="button">Barchasi</button>
+        <button class="category-chip" data-category="Futbolkalar" type="button">Futbolkalar</button>
+        <button class="category-chip" data-category="Xudilar" type="button">Xudilar</button>
+        <button class="category-chip" data-category="Shimlar" type="button">Shimlar</button>
+        <button class="category-chip" data-category="Oyoq kiyimlar" type="button">Oyoq kiyimlar</button>
+      </div>
+    </nav>
+
+    <!-- Main Product Grid -->
+    <main class="main-content">
+      <div class="section-header">
+        <h1 class="section-title" id="section-title">Barcha mahsulotlar</h1>
+        <span class="items-count" id="items-count">8 ta mahsulot</span>
+      </div>
+
+      <div class="products-grid" id="products-grid">
+        <!-- Product cards are rendered dynamically by app.js -->
+      </div>
+    </main>
+
+    <!-- Fallback Checkout Bar (visible only in regular browser outside Telegram) -->
+    <div id="fallback-bar" class="fallback-bar hidden">
+      <button id="fallback-checkout-btn" class="fallback-checkout-btn" type="button">
+        Buyurtmani tasdiqlash
+      </button>
+    </div>
+  </div>
+
+  <!-- Cart Drawer / Modal -->
+  <div id="cart-overlay" class="cart-overlay hidden" aria-hidden="true">
+    <div class="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+      <div class="cart-drawer-header">
+        <div>
+          <h2 id="cart-title" class="cart-title">Savat</h2>
+          <p class="cart-subtitle" id="cart-subtitle">0 ta mahsulot</p>
+        </div>
+        <button id="cart-close-btn" class="cart-close-btn" type="button" aria-label="Savatni yopish">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="cart-items-list" id="cart-items-list">
+        <!-- Cart items rendered dynamically -->
+      </div>
+
+      <div class="cart-drawer-footer" id="cart-drawer-footer">
+        <div class="cart-total-row">
+          <span class="cart-total-label">Jami summa:</span>
+          <span class="cart-total-value" id="cart-total-value">0 so‘m</span>
+        </div>
+        <p class="cart-hint" id="cart-hint">
+          Buyurtmani yakunlash uchun pastdagi <strong>Buyurtmani tasdiqlash</strong> tugmasini bosing.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
